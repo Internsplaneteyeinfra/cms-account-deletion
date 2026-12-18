@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account – CMS Site Manager</title>
+  <meta name="description" content="Interactive demonstration of the CMS Site Manager account deletion process." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="logo">CMS</span> CMS Site Manager</a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="delete-account.html" class="active">Delete Account</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge warn">Demo mode – no real account is affected</span>
+      <h1>Delete account demonstration</h1>
+      <p>This interactive demo mirrors the in-app flow. Nothing you type here is sent to any server; the right-hand panel shows the request the real app would make at each step.</p>
+    </section>
+
+    <div class="demo-layout">
+      <div class="phone">
+        <div class="progress" id="progress">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Step 1: Sign in -->
+        <section class="screen active" data-step="1">
+          <h3>Sign in</h3>
+          <p style="color: var(--muted); margin-top: 0;">Use any username and password; this is a demo.</p>
+          <form id="login-form">
+            <label for="username">Username or email</label>
+            <input id="username" type="text" autocomplete="off" placeholder="site.engineer@company.com" required />
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="off" placeholder="••••••••" required />
+            <div class="row">
+              <button class="btn btn-primary" type="submit" style="width: 100%;">Sign in</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Step 2: Settings -->
+        <section class="screen" data-step="2">
+          <h3>Settings</h3>
+          <div class="settings-item"><span>Signed in as</span><span id="signed-in-as">—</span></div>
+          <div class="settings-item"><span>Role</span><span>Site Engineer</span></div>
+          <div class="settings-item"><span>Notifications</span><span>On</span></div>
+          <div class="settings-item"><span>Privacy Policy</span><span><a href="privacy-policy.html">Open</a></span></div>
+
+          <div class="danger-zone">
+            <h4>Danger Zone</h4>
+            <p>Deactivate login and revoke access on all devices.</p>
+            <button class="btn btn-danger" id="open-confirm" type="button">DELETE ACCOUNT</button>
+          </div>
+        </section>
+
+        <!-- Step 3: Confirm -->
+        <section class="screen" data-step="3">
+          <h3 style="color: var(--danger);">Delete Account</h3>
+          <div class="notice danger">
+            Your account will be deactivated and you will no longer be able to sign in on this device or the web platform.
+          </div>
+          <label for="confirm-input">Type DELETE to confirm account deactivation.</label>
+          <input id="confirm-input" type="text" autocomplete="off" placeholder="DELETE" />
+          <div class="notice danger" id="confirm-error" style="display: none;"></div>
+          <div class="row">
+            <button class="btn btn-ghost" id="cancel-confirm" type="button">Cancel</button>
+            <button class="btn btn-danger" id="confirm-delete" type="button" disabled>DELETE ACCOUNT</button>
+          </div>
+        </section>
+
+        <!-- Step 4: Done -->
+        <section class="screen center" data-step="4">
+          <div class="success-icon">✓</div>
+          <h3>Account deleted</h3>
+          <p style="color: var(--muted);">Your account has been deleted. You can no longer sign in.</p>
+          <ul class="log" style="text-align: left;" id="done-log"></ul>
+          <div class="row" style="justify-content: center;">
+            <button class="btn btn-ghost" id="restart" type="button">Restart demo</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="card">
+        <h3 id="panel-title">Step 1 · Authentication</h3>
+        <p id="panel-text">The app signs the user in and receives a JWT access token that authorises the deletion request.</p>
+        <pre id="panel-code"></pre>
+        <div class="notice info" style="margin-bottom: 0;">
+          Can't access the app? Email <a href="mailto:privacy@yourcompany.com?subject=Account%20deletion%20request">privacy@yourcompany.com</a> from your registered address to request deletion.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <span>&copy; 2026 PlanetEye Infra. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="index.html">Overview</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

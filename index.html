@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Site Manager – Account Deletion & Privacy</title>
+  <meta name="description" content="How to delete your CMS Site Manager account and how we handle your data." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="logo">CMS</span> CMS Site Manager</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Overview</a>
+        <a href="delete-account.html">Delete Account</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Account &amp; Data</span>
+      <h1>Account deletion and privacy</h1>
+      <p>This page explains how users of the CMS Site Manager app can delete their account, what happens to their data, and how we collect and protect information.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Delete your account</h3>
+        <p>Walk through the same flow that is available in the app under Settings → Danger Zone → Delete Account.</p>
+        <a class="btn btn-danger" href="delete-account.html">Try the delete account demo</a>
+      </div>
+      <div class="card">
+        <h3>Privacy Policy</h3>
+        <p>What data the app collects, how AI analysis of site photos works, where data is stored, and your rights.</p>
+        <a class="btn btn-primary" href="privacy-policy.html">Read the Privacy Policy</a>
+      </div>
+      <div class="card">
+        <h3>Request deletion by email</h3>
+        <p>Can't sign in to the app? Email us from your registered address and we will process the request.</p>
+        <a class="btn btn-ghost" href="mailto:privacy@yourcompany.com?subject=Account%20deletion%20request">privacy@yourcompany.com</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 26px;">
+      <h2>How to delete your account in the app</h2>
+      <ol class="steps">
+        <li><strong>Sign in</strong> to the CMS Site Manager app (Android, iOS, or web).</li>
+        <li>Open <strong>Settings</strong> from the menu or profile icon.</li>
+        <li>Scroll to the <strong>Danger Zone</strong> section and tap <strong>Delete Account</strong>.</li>
+        <li>Type <code>DELETE</code> in the confirmation box to confirm you understand the action.</li>
+        <li>Tap <strong>DELETE ACCOUNT</strong>. Your account is deactivated, you are signed out on this device, and you can no longer sign in on mobile or web.</li>
+      </ol>
+      <div class="notice info">
+        <strong>What happens to your data:</strong> deleting your account deactivates your login immediately. Project records you created may be retained for the organisation's audit and legal obligations. To request permanent removal of your personal data, email <a href="mailto:privacy@yourcompany.com">privacy@yourcompany.com</a>.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 18px;">
+      <h2>Technical reference</h2>
+      <p>The app performs deletion with a single authenticated request to the backend:</p>
+      <pre>POST https://solar-backend-production-e9a8053f.up.railway.app/api/accounts/me/deactivate/
+Authorization: Bearer &lt;access_token&gt;
+Content-Type: application/json
+
+{ "confirmation": "DELETE" }</pre>
+      <p style="margin-bottom: 0;">On <code>200 OK</code>, the app clears stored tokens and returns to the login screen. On failure, it shows the server's error message and keeps the user signed in.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <span>&copy; 2026 PlanetEye Infra. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="delete-account.html">Delete Account</a></span>
+    </div>
+  </footer>
+</body>
+</html>
